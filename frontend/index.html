@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare BD — 20,000+ Medicines Online Pharmacy</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo" id="logoHome">Medi<span>Care BD</span></div>
+    <input id="search" class="search" type="search" placeholder="Search 20,000+ brands, generics, diseases (Napa, Seclo, Diabetes)..." />
+    <div class="nav-actions">
+      <button id="ordersBtn" class="ghost">Orders</button>
+      <button id="themeBtn" class="ghost" title="Toggle Dark Mode">🌓</button>
+      <button id="openCart" class="btn">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Bangladesh's Smart Online Pharmacy</h1>
+      <p>Compare alternate brands of the same generic, upload prescriptions, and pay via bKash, Nagad, Rocket, Card, or iBanking.</p>
+    </div>
+    <div class="stats">
+      <div><b id="statMeds">20,050+</b><span>Medicines</span></div>
+      <div><b id="statGens">55+</b><span>Generics</span></div>
+      <div><b>৳500+</b><span>Free Delivery</span></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="chips" class="chips"></div>
+    <div class="toolbar">
+      <span id="resultCount">Loading catalog...</span>
+      <div class="seg" id="rxSeg">
+        <button data-rx="all" class="active">All</button>
+        <button data-rx="otc">No Rx</button>
+        <button data-rx="rx">Rx Only</button>
+      </div>
+      <select id="sortSelect" class="sort">
+        <option value="name">Sort: Name (A–Z)</option>
+        <option value="lo">Price: Low to High</option>
+        <option value="hi">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <div style="text-align:center;margin-top:24px">
+      <button id="loadMoreBtn" class="btn" style="display:none">Load More Medicines</button>
+    </div>
+  </main>
+
+  <div id="modalOverlay" class="overlay">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 id="modalTitle" style="margin:0">Details</h2>
+        <button id="closeModal" class="ghost">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <aside id="drawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Your Cart</h2>
+      <button id="closeCart" class="ghost">Close</button>
+    </div>
+
+    <div id="orderReceipt" style="display:none"></div>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+
+    <form id="checkoutForm" style="display:none">
+      <h3 style="margin:8px 0 4px">Delivery Details</h3>
+      <input class="field" id="cName" placeholder="Full Name" required />
+      <input class="field" id="cPhone" placeholder="BD Mobile (01XXXXXXXXX)" required />
+      <textarea class="field" id="cAddr" rows="2" placeholder="Full Delivery Address" required></textarea>
+      <div id="rxBox" style="display:none">
+        <input class="field" id="cRx" placeholder="Prescription Ref / Doctor Name (Required for Rx)" />
+      </div>
+
+      <h3 style="margin:12px 0 4px">Payment Method</h3>
+      <div class="pay-grid" id="payGrid">
+        <button type="button" class="pay-opt active" data-pay="bkash">bKash</button>
+        <button type="button" class="pay-opt" data-pay="nagad">Nagad</button>
+        <button type="button" class="pay-opt" data-pay="rocket">Rocket</button>
+        <button type="button" class="pay-opt" data-pay="card">Card</button>
+        <button type="button" class="pay-opt" data-pay="internet_banking">iBanking</button>
+        <button type="button" class="pay-opt" data-pay="cod">Cash (COD)</button>
+      </div>
+
+      <div id="payDynamicFields"></div>
+      <div id="checkoutErr" style="font-size:13px;margin:8px 0;color:var(--rx)"></div>
+      <button type="submit" id="submitOrderBtn" class="btn" style="width:100%;margin-top:6px">Confirm & Pay</button>
+    </form>
+  </aside>
+
+  
+  <div id="payGatewayOverlay" class="overlay" style="z-index:70">
+    <div class="modal" style="max-width:440px">
+      <div id="payGatewayHeader" style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <h3 id="payGatewayTitle" style="margin:0">Secure Payment Gateway</h3>
+        <button id="closePayGateway" class="ghost" style="padding:4px 10px">✕</button>
+      </div>
+      <div id="payGatewayBody" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./app.ts"></script>
+</body>
+</html>
